@@ -1,0 +1,24 @@
+def hill_climbing(func, start, step=0.01, max_iter=1000):
+    x = start
+    for _ in range(max_iter):
+        fx = func(x)
+        fx_positive = func(x + step)
+        fx_negative = func(x - step)
+
+        if fx_positive > fx and fx_positive >= fx_negative:
+            x += step
+        elif fx_negative > fx and fx_negative > fx_positive:
+            x -= step
+        else:
+            break
+    return x, func(x)
+
+func_str = input("Enter a function of x: ")
+func = eval(f"lambda x: {func_str}")
+
+start = float(input("Enter starting value: "))
+
+max_x, max_val = hill_climbing(func, start)
+
+print("Maxima found at x =", max_x)
+print("Maximum value =", max_val)
